@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rate Your Favourite Disney Rides ✨</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Cinzel:wght@400;600;700&family=Nunito:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Floating sparkles -->
+  <div class="sparkle-field" aria-hidden="true">
+    <span class="sparkle">✦</span>
+    <span class="sparkle">✦</span>
+    <span class="sparkle">✦</span>
+    <span class="sparkle">✦</span>
+    <span class="sparkle">✦</span>
+    <span class="sparkle">✦</span>
+    <span class="sparkle">✦</span>
+    <span class="sparkle">✦</span>
+    <span class="sparkle">✦</span>
+    <span class="sparkle">✦</span>
+  </div>
+
+  <!-- ===== HEADER ===== -->
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="castle-wrap">
+        <span class="castle-emoji">🏰</span>
+      </div>
+      <h1 class="site-title">Rate Your Favourite<br /><span class="gold-text">Disney Rides</span></h1>
+      <p class="site-subtitle">Walt Disney World, Florida &mdash; Explore the parks, rate the rides, build your tier list</p>
+      <!-- Rating summary bar -->
+      <div class="summary-bar" id="summary-bar">
+        <div class="summary-item">
+          <span class="summary-num" id="summary-rated">0</span>
+          <span class="summary-label">Rides Rated</span>
+        </div>
+        <div class="summary-divider"></div>
+        <div class="summary-item">
+          <span class="summary-num" id="summary-avg">—</span>
+          <span class="summary-label">Avg Rating</span>
+        </div>
+        <div class="summary-divider"></div>
+        <div class="summary-item">
+          <span class="summary-num" id="summary-fave">—</span>
+          <span class="summary-label">Top Rated</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===== PARK NAVIGATION ===== -->
+  <nav class="park-nav" role="navigation" aria-label="Park selection">
+    <div class="park-tabs" role="tablist">
+      <button class="park-tab active" role="tab" aria-selected="true"  data-park="magic-kingdom"      aria-controls="park-magic-kingdom">
+        <span class="tab-icon">🏰</span>
+        <span class="tab-name">Magic Kingdom</span>
+      </button>
+      <button class="park-tab"          role="tab" aria-selected="false" data-park="epcot"             aria-controls="park-epcot">
+        <span class="tab-icon">🌐</span>
+        <span class="tab-name">Epcot</span>
+      </button>
+      <button class="park-tab"          role="tab" aria-selected="false" data-park="hollywood-studios"  aria-controls="park-hollywood-studios">
+        <span class="tab-icon">🎬</span>
+        <span class="tab-name">Hollywood Studios</span>
+      </button>
+      <button class="park-tab"          role="tab" aria-selected="false" data-park="animal-kingdom"     aria-controls="park-animal-kingdom">
+        <span class="tab-icon">🦁</span>
+        <span class="tab-name">Animal Kingdom</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ===== MAIN ===== -->
+  <main class="main-content">
+
+    <!-- Park pages – populated by JS -->
+    <div id="park-display"></div>
+
+    <!-- ===== TIER LIST ===== -->
+    <section class="tierlist-section" id="tierlist-section">
+      <div class="section-header">
+        <h2 class="section-title">⭐ Your Tier List</h2>
+        <p class="section-desc">Drag ride chips into tiers, or use <strong>Auto-Rank</strong> to place rides based on your star ratings</p>
+        <div class="tierlist-controls">
+          <button class="btn btn-secondary" id="btn-clear">🗑 Clear All</button>
+          <button class="btn btn-primary"   id="btn-autorank">✨ Auto-Rank from Stars</button>
+        </div>
+      </div>
+
+      <!-- Tier rows -->
+      <div class="tierlist" id="tierlist">
+
+        <div class="tier-row" data-tier="S">
+          <div class="tier-label tier-s">S</div>
+          <div class="tier-content" id="tier-S" data-tier="S">
+            <span class="tier-placeholder">Drop rides here…</span>
+          </div>
+        </div>
+
+        <div class="tier-row" data-tier="A">
+          <div class="tier-label tier-a">A</div>
+          <div class="tier-content" id="tier-A" data-tier="A">
+            <span class="tier-placeholder">Drop rides here…</span>
+          </div>
+        </div>
+
+        <div class="tier-row" data-tier="B">
+          <div class="tier-label tier-b">B</div>
+          <div class="tier-content" id="tier-B" data-tier="B">
+            <span class="tier-placeholder">Drop rides here…</span>
+          </div>
+        </div>
+
+        <div class="tier-row" data-tier="C">
+          <div class="tier-label tier-c">C</div>
+          <div class="tier-content" id="tier-C" data-tier="C">
+            <span class="tier-placeholder">Drop rides here…</span>
+          </div>
+        </div>
+
+        <div class="tier-row" data-tier="D">
+          <div class="tier-label tier-d">D</div>
+          <div class="tier-content" id="tier-D" data-tier="D">
+            <span class="tier-placeholder">Drop rides here…</span>
+          </div>
+        </div>
+
+      </div><!-- /.tierlist -->
+
+      <!-- Unranked pool -->
+      <div class="unranked-section">
+        <h3 class="unranked-title">Unranked Pool</h3>
+        <p class="unranked-hint">Rated rides appear here — drag them into a tier above</p>
+        <div class="unranked-pool" id="unranked-pool">
+          <span class="tier-placeholder pool-placeholder">Rate some rides to see them here…</span>
+        </div>
+      </div>
+
+    </section><!-- /.tierlist-section -->
+
+  </main>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="site-footer">
+    <p class="footer-main">✨ Walt Disney World, Florida ✨</p>
+    <p class="footer-sub">Ratings are saved locally in your browser &bull; Have a magical day!</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
